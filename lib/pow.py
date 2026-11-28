@@ -891,7 +891,7 @@ def solve(context_nonce: int, context_ts: int):
     try:
         while finished < task_count and value_total < target:
             try:
-                number, data, _, wall_rate = results.get(timeout=0.5)
+                number, data, wall_rate = results.get(timeout=0.5)
             except queue.Empty:
                 if not any(w.is_alive() for w in workers):
                     raise Exception("Workers exited before enough valid solutions were collected")
